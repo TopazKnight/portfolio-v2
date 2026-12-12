@@ -1,229 +1,185 @@
 (() => {
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const finePointer = window.matchMedia("(pointer: fine)").matches;
-
-  // Scroll progress bar + topbar state
-  const progress = document.getElementById("scroll-progress");
+  // Topbar elevation + scroll-spy boundary state
   const topbar = document.getElementById("topbar");
-  const onScroll = () => {
-    const max = document.documentElement.scrollHeight - window.innerHeight;
-    const ratio = max > 0 ? window.scrollY / max : 0;
-    if (progress) progress.style.transform = `scaleX(${ratio})`;
-    if (topbar) topbar.classList.toggle("scrolled", window.scrollY > 10);
+  const navLinks = Array.from(document.querySelectorAll("[data-nav]"));
+  const sections = navLinks.map((link) => document.getElementById(link.dataset.nav)).filter(Boolean);
+
+  const setActiveNav = (id) => {
+    navLinks.forEach((link) => {
+      if (id && link.dataset.nav === id) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
   };
-  window.addEventListener("scroll", onScroll, { passive: true });
-  onScroll();
+
+  const updateScroll = () => {
+    if (topbar) topbar.classList.toggle("scrolled", window.scrollY > 10);
+    if (window.scrollY < 100) {
+      setActiveNav(null);
+    } else if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2) {
+      setActiveNav("contact");
+    }
+  };
+  window.addEventListener("scroll", updateScroll, { passive: true });
+  updateScroll();
+
+  // Theme toggle (light / dark + OS preference sync)
+  const themeToggle = document.getElementById("theme-toggle");
+  const themeLabel = themeToggle?.querySelector(".theme-toggle-label");
+  const colorSchemeMedia = window.matchMedia("(prefers-color-scheme: dark)");
+
+  const applyTheme = (theme, persist) => {
+    const isDark = theme === "dark";
+    document.documentElement.dataset.theme = theme;
+    if (themeToggle) {
+      themeToggle.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
+    }
+    if (themeLabel) themeLabel.textContent = isDark ? "Light" : "Dark";
+    if (persist) {
+      try {
+        localStorage.setItem("theme", theme);
+      } catch {}
+    }
+  };
+
+  const initialTheme = document.documentElement.dataset.theme === "dark" ||
+    (!document.documentElement.dataset.theme && colorSchemeMedia.matches)
+    ? "dark"
+    : "light";
+  applyTheme(initialTheme, false);
+
+  if (themeToggle) {
+    themeToggle.addEventListener("click", () => {
+      const nextTheme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+      applyTheme(nextTheme, true);
+    });
+  }
+
+  colorSchemeMedia.addEventListener("change", (e) => {
+    try {
+      const saved = localStorage.getItem("theme");
+      if (saved === "light" || saved === "dark") return;
+    } catch {}
+    applyTheme(e.matches ? "dark" : "light", false);
+  });
 
   // Scroll-spy for navigation
-  const navLinks = Array.from(document.querySelectorAll("[data-nav]"));
-  const sections = navLinks.map((l) => document.getElementById(l.dataset.nav)).filter(Boolean);
-
-  if ("IntersectionObserver" in window) {
+  if ("IntersectionObserver" in window && sections.length) {
     const spy = new IntersectionObserver(
       (entries) => {
+        if (window.scrollY < 100) return;
         entries.forEach((entry) => {
           if (!entry.isIntersecting) return;
-          navLinks.forEach((link) => {
-            if (link.dataset.nav === entry.target.id) link.setAttribute("aria-current", "true");
-            else link.removeAttribute("aria-current");
-          });
+          setActiveNav(entry.target.id);
         });
       },
       { rootMargin: "-40% 0px -55% 0px" }
     );
-    sections.forEach((s) => spy.observe(s));
+    sections.forEach((section) => spy.observe(section));
   }
 
-  // Scroll reveal
-  const revealEls = document.querySelectorAll("[data-reveal]");
-  const markTiltReady = (el) => {
-    if (el.hasAttribute("data-tilt")) el.classList.add("tilt-ready");
-  };
-
-  if ("IntersectionObserver" in window && !reduceMotion) {
-    const revealer = new IntersectionObserver(
-      (entries, obs) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          const el = entry.target;
-          el.classList.add("is-visible");
-          // Enable tilt only after the reveal finishes so its transition doesn't cut the stagger short
-          const delay = parseInt(getComputedStyle(el).getPropertyValue("--reveal-delay"), 10) || 0;
-          setTimeout(() => markTiltReady(el), 850 + delay);
-          obs.unobserve(el);
-        });
-      },
-      { threshold: 0.15, rootMargin: "0px 0px -40px 0px" }
-    );
-    revealEls.forEach((el) => revealer.observe(el));
-  } else {
-    revealEls.forEach((el) => el.classList.add("is-visible"));
-  }
-
-  // Tilt + cursor glow on cards
-  if (finePointer && !reduceMotion) {
-    document.querySelectorAll("[data-tilt]").forEach((card) => {
-      card.addEventListener("pointermove", (e) => {
-        const r = card.getBoundingClientRect();
-        const px = (e.clientX - r.left) / r.width;
-        const py = (e.clientY - r.top) / r.height;
-        card.style.setProperty("--mx", `${px * 100}%`);
-        card.style.setProperty("--my", `${py * 100}%`);
-        card.style.setProperty("--ry", `${(px - 0.5) * 6}deg`);
-        card.style.setProperty("--rx", `${(0.5 - py) * 6}deg`);
-      });
-      card.addEventListener("pointerleave", () => {
-        card.style.setProperty("--rx", "0deg");
-        card.style.setProperty("--ry", "0deg");
-      });
+  // Interactive specimen detection overlay toggle
+  const visionToggle = document.getElementById("vision-toggle");
+  const detectionLayer = document.getElementById("detection-layer");
+  if (visionToggle && detectionLayer) {
+    visionToggle.addEventListener("click", () => {
+      const hidden = detectionLayer.classList.toggle("is-hidden");
+      visionToggle.classList.toggle("is-active", !hidden);
+      visionToggle.textContent = hidden ? "Show detection overlay" : "Hide detection overlay";
     });
   }
 
-  // Typing effect cycling roles
-  const typedEl = document.getElementById("typed");
-  const roles = ["software engineer", "AI engineer", "cloud engineer", "computer vision researcher"];
-
-  if (typedEl && !reduceMotion) {
-    let roleIndex = 0;
-    let charIndex = roles[0].length;
-    let deleting = true;
-
-    const tick = () => {
-      const word = roles[roleIndex];
-      if (deleting) {
-        charIndex -= 1;
-        typedEl.textContent = word.slice(0, charIndex);
-        if (charIndex === 0) {
-          deleting = false;
-          roleIndex = (roleIndex + 1) % roles.length;
-          return setTimeout(tick, 350);
-        }
-        return setTimeout(tick, 40);
-      }
-      const next = roles[roleIndex];
-      charIndex += 1;
-      typedEl.textContent = next.slice(0, charIndex);
-      if (charIndex === next.length) {
-        deleting = true;
-        return setTimeout(tick, 1800);
-      }
-      return setTimeout(tick, 75);
-    };
-    setTimeout(tick, 2200);
-  }
-
-  // Neural-network particle canvas in the hero
-  const canvas = document.getElementById("hero-canvas");
-  if (canvas && canvas.getContext) {
-    const ctx = canvas.getContext("2d");
-    const hero = canvas.parentElement;
-    const mouse = { x: -9999, y: -9999 };
-    let nodes = [];
-    let width = 0;
-    let height = 0;
-    let running = true;
-    let frame = null;
-
-    const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      width = hero.clientWidth;
-      height = hero.clientHeight;
-      canvas.width = width * dpr;
-      canvas.height = height * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const count = Math.round(Math.min(90, (width * height) / 16000));
-      nodes = Array.from({ length: count }, () => ({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        vx: (Math.random() - 0.5) * 0.35,
-        vy: (Math.random() - 0.5) * 0.35,
-        r: Math.random() * 1.6 + 0.6,
-      }));
-    };
-
-    const LINK = 130;
-
-    const draw = () => {
-      ctx.clearRect(0, 0, width, height);
-
-      for (let i = 0; i < nodes.length; i++) {
-        const a = nodes[i];
-        a.x += a.vx;
-        a.y += a.vy;
-        if (a.x < 0 || a.x > width) a.vx *= -1;
-        if (a.y < 0 || a.y > height) a.vy *= -1;
-
-        for (let j = i + 1; j < nodes.length; j++) {
-          const b = nodes[j];
-          const dx = a.x - b.x;
-          const dy = a.y - b.y;
-          const d = Math.hypot(dx, dy);
-          if (d < LINK) {
-            ctx.strokeStyle = `rgba(99, 140, 255, ${(1 - d / LINK) * 0.28})`;
-            ctx.lineWidth = 1;
-            ctx.beginPath();
-            ctx.moveTo(a.x, a.y);
-            ctx.lineTo(b.x, b.y);
-            ctx.stroke();
-          }
-        }
-
-        const md = Math.hypot(a.x - mouse.x, a.y - mouse.y);
-        if (md < 180) {
-          ctx.strokeStyle = `rgba(56, 189, 248, ${(1 - md / 180) * 0.6})`;
-          ctx.beginPath();
-          ctx.moveTo(a.x, a.y);
-          ctx.lineTo(mouse.x, mouse.y);
-          ctx.stroke();
-        }
-
-        ctx.fillStyle = md < 180 ? "rgba(125, 211, 252, 0.95)" : "rgba(167, 139, 250, 0.7)";
-        ctx.beginPath();
-        ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
-        ctx.fill();
-      }
-    };
-
-    const loop = () => {
-      draw();
-      frame = running ? requestAnimationFrame(loop) : null;
-    };
-
-    resize();
-
-    if (reduceMotion) {
-      draw();
-    } else {
-      loop();
-
-      // Pause the animation when the hero is off-screen or the tab is hidden
-      const setRunning = (value) => {
-        running = value;
-        if (running && !frame) loop();
-      };
-      if ("IntersectionObserver" in window) {
-        new IntersectionObserver(([entry]) => setRunning(entry.isIntersecting && !document.hidden)).observe(hero);
-      }
-      document.addEventListener("visibilitychange", () => setRunning(!document.hidden));
-
-      hero.addEventListener("pointermove", (e) => {
-        const r = hero.getBoundingClientRect();
-        mouse.x = e.clientX - r.left;
-        mouse.y = e.clientY - r.top;
-      });
-      hero.addEventListener("pointerleave", () => {
-        mouse.x = -9999;
-        mouse.y = -9999;
-      });
+  // Tech stack popup modal (project links stay single-sourced in index.html)
+  const techStacks = {
+    potato: {
+      title: "Potato Leaf Disease Detection AI",
+      year: "2026 — ICISS 2026 Research Paper",
+      desc: "Every language, library, and service used across the AI model and web interface.",
+      groups: [
+        { label: "Languages", items: ["Python", "HTML5", "CSS3", "JavaScript"] },
+        { label: "Frontend & UI", items: ["Tailwind CSS (CDN)", "Font Awesome 6"] },
+        { label: "AI & Cloud", items: ["Deep Learning (Computer Vision)", "Hugging Face Spaces API", "GitHub Pages"] }
+      ]
+    },
+    powerbank: {
+      title: "WebPowerBank",
+      year: "2026 — CRUD & Docker Web App",
+      desc: "Every language, backend package, database, and container tool in the powerbank loan app.",
+      groups: [
+        { label: "Languages", items: ["Python 3.11", "HTML5", "CSS3", "SQL", "Dockerfile", "YAML"] },
+        { label: "Backend & Libraries", items: ["Flask 3.0.3", "Flask-SQLAlchemy 3.1.1", "Flask-Login 0.6.3", "Werkzeug 3.0.3", "psycopg2-binary 2.9.9"] },
+        { label: "Database & Infrastructure", items: ["PostgreSQL 15 (Alpine)", "Docker (Multi-stage build)", "Docker Compose", "Bridge Network & Volumes"] }
+      ]
+    },
+    coffee: {
+      title: "Custom Coffee Roasting & E-Commerce Platform",
+      year: "2026 — Version 2",
+      desc: "Every language, backend runtime, and platform tool used in the coffee batch inspection and storefront app.",
+      groups: [
+        { label: "Languages", items: ["PHP", "JavaScript", "CSS3", "HTML5", "SQL", "JSON"] },
+        { label: "Architecture & Runtime", items: ["MVC PHP (api, controllers, templates)", "Vercel PHP Runtime (vercel-php@0.8.0)", "Custom DB Config (config/db.php)"] },
+        { label: "Database & Cloud", items: ["Relational Database (PostgreSQL / SQL)", "Vercel Serverless Deployment", "Docker"] }
+      ]
     }
+  };
 
-    let resizeTimer = null;
-    window.addEventListener("resize", () => {
-      clearTimeout(resizeTimer);
-      resizeTimer = setTimeout(() => {
-        resize();
-        if (reduceMotion) draw();
-      }, 150);
+  const modal = document.getElementById("tech-modal");
+  const modalShell = document.getElementById("modal-shell");
+  const modalTitle = document.getElementById("modal-title");
+  const modalYear = document.getElementById("modal-year");
+  const modalDesc = document.getElementById("modal-desc");
+  const modalGroups = document.getElementById("modal-groups");
+  const modalLinks = document.getElementById("modal-links");
+  const modalClose = document.getElementById("modal-close");
+
+  const openTechModal = (key, trigger) => {
+    const data = techStacks[key];
+    if (!modal || !data) return;
+
+    modalTitle.textContent = data.title;
+    modalYear.textContent = data.year;
+    modalDesc.textContent = data.desc;
+
+    modalGroups.replaceChildren();
+    data.groups.forEach((group) => {
+      const section = document.createElement("div");
+      const heading = document.createElement("h3");
+      heading.className = "modal-group-title";
+      heading.textContent = group.label;
+      const ul = document.createElement("ul");
+      ul.className = "modal-pills";
+      group.items.forEach((item) => {
+        const li = document.createElement("li");
+        li.textContent = item;
+        ul.appendChild(li);
+      });
+      section.append(heading, ul);
+      modalGroups.appendChild(section);
+    });
+
+    modalLinks.replaceChildren();
+    const cardLinks = trigger?.closest("[data-project-card]")?.querySelectorAll(".project-links a") || [];
+    cardLinks.forEach((link) => {
+      const a = document.createElement("a");
+      a.href = link.href;
+      a.target = "_blank";
+      a.rel = "noreferrer";
+      if (link.hasAttribute("aria-label")) a.setAttribute("aria-label", link.getAttribute("aria-label"));
+      a.textContent = link.textContent;
+      modalLinks.appendChild(a);
+    });
+
+    if (modalShell) modalShell.scrollTop = 0;
+    modal.showModal();
+  };
+
+  document.querySelectorAll("[data-tech-modal]").forEach((btn) => {
+    btn.addEventListener("click", () => openTechModal(btn.dataset.techModal, btn));
+  });
+
+  if (modal && modalClose) {
+    modalClose.addEventListener("click", () => modal.close());
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) modal.close();
     });
   }
 
