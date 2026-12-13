@@ -8,10 +8,10 @@
   <meta property="og:title" content="Geraldan Ahmad Hafizh — Computer Science &amp; AI Portfolio">
   <meta property="og:description" content="Computer Science student at BINUS University building applied computer vision models and deployed web software, seeking a software, AI, or cloud internship.">
   <meta property="og:type" content="website">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23101A28'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='system-ui,sans-serif' font-size='18' font-weight='700' fill='%2334B382'%3EG%3C/text%3E%3C/svg%3E">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23121316'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='system-ui,sans-serif' font-size='18' font-weight='700' fill='%23C6F63D'%3EG%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script>
     document.documentElement.classList.add("js");
@@ -56,24 +56,24 @@
   </header>
 
   <main id="main">
-    <!-- Hero -->
+    <!-- Hero bento -->
     <section id="top" class="hero">
-      <div class="container hero-layout">
-        <div class="hero-copy">
-          <div class="availability load-in" style="--d: 0ms">
-            <span class="availability-dot" aria-hidden="true"></span>
-            <span>Open to software, AI, and cloud internships</span>
+      <div class="container hero-bento">
+        <div class="bento-card hero-copy">
+          <div class="status-pill">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>Available for internships / building cool stuff</span>
           </div>
 
           <h1 class="hero-title">
             Building computer vision models and deployed web software.
           </h1>
 
-          <p class="lead load-in" style="--d: 180ms">
+          <p class="lead">
             I'm Geraldan Ahmad Hafizh, a Computer Science student at BINUS University. My work spans plant disease classification research presented at ICISS 2026, containerized Flask services, and cloud-deployed web applications.
           </p>
 
-          <div class="hero-actions load-in" style="--d: 260ms">
+          <div class="hero-actions">
             <a class="button-primary" href="#work">Explore projects</a>
             <a class="button-ghost" href="assets/CV-Geraldan-Ahmad-Hafizh.pdf" download>
               <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -85,25 +85,80 @@
             </a>
           </div>
 
-          <div class="social-links load-in" style="--d: 320ms" aria-label="Social and contact links">
+          <nav class="social-links" aria-label="Social and contact links">
             <a href="https://github.com/TopazKnight" target="_blank" rel="noreferrer" aria-label="Geraldan Ahmad Hafizh on GitHub">GitHub</a>
             <a href="https://www.linkedin.com/in/gerald-ahmad-hafizh-430611323/" target="_blank" rel="noreferrer">LinkedIn</a>
             <a href="mailto:gerald.hafizh@gmail.com">Email</a>
-          </div>
+          </nav>
         </div>
 
-        <figure class="portrait-card">
-          <div class="portrait-frame">
-            <picture>
-              <source srcset="assets/profile.webp" type="image/webp">
-              <img src="assets/profile.jpg" alt="Portrait of Geraldan Ahmad Hafizh" width="370" height="462" fetchpriority="high" decoding="async">
-            </picture>
+        <div class="hero-side">
+          <figure class="bento-card portrait-card">
+            <div class="portrait-frame">
+              <picture>
+                <source srcset="assets/profile.webp" type="image/webp">
+                <img src="assets/profile.jpg" alt="Portrait of Geraldan Ahmad Hafizh" width="370" height="462" fetchpriority="high" decoding="async">
+              </picture>
+              <div class="portrait-hud" aria-hidden="true">
+                <span class="hud-corner tl"></span>
+                <span class="hud-corner tr"></span>
+                <span class="hud-corner bl"></span>
+                <span class="hud-corner br"></span>
+                <span class="hud-tag hud-top">CV // TRACK_LOCK</span>
+                <span class="hud-tag hud-bottom">BINUS_CS &middot; B28</span>
+              </div>
+            </div>
+            <figcaption class="portrait-caption">
+              <strong>BINUS University, Computer Science</strong>
+              <span>ICISS 2026 paper author</span>
+            </figcaption>
+          </figure>
+
+          <div class="bento-card hero-specs">
+            <div class="spec-cell">
+              <span class="spec-label">GPA</span>
+              <span class="spec-value">3.21 / 4.00</span>
+            </div>
+            <div class="spec-cell">
+              <span class="spec-label">Focus</span>
+              <span class="spec-value">AI &middot; SoftDev &middot; Cloud</span>
+            </div>
           </div>
-          <figcaption class="portrait-caption">
-            <strong>BINUS University, Computer Science</strong>
-            <span>ICISS 2026 research participant</span>
-          </figcaption>
-        </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Kinetic skills strip -->
+    <section class="skills-marquee" aria-label="Core technologies and tools">
+      <div class="marquee-track">
+        <ul class="marquee-list">
+          <li>Python</li>
+          <li>Computer Vision</li>
+          <li>Deep Learning</li>
+          <li>Flask</li>
+          <li>PostgreSQL</li>
+          <li>Docker</li>
+          <li>PHP</li>
+          <li>Hugging Face API</li>
+          <li>Vercel</li>
+          <li>Cloud Infrastructure</li>
+          <li>Git</li>
+          <li>HTML / CSS / JS</li>
+        </ul>
+        <ul class="marquee-list" aria-hidden="true">
+          <li>Python</li>
+          <li>Computer Vision</li>
+          <li>Deep Learning</li>
+          <li>Flask</li>
+          <li>PostgreSQL</li>
+          <li>Docker</li>
+          <li>PHP</li>
+          <li>Hugging Face API</li>
+          <li>Vercel</li>
+          <li>Cloud Infrastructure</li>
+          <li>Git</li>
+          <li>HTML / CSS / JS</li>
+        </ul>
       </div>
     </section>
 
@@ -111,14 +166,15 @@
     <section id="work" class="section">
       <div class="container">
         <div class="section-header">
+          <span class="section-tag">01 // shipped_work</span>
           <h2>Selected projects</h2>
           <p class="section-note">Applied AI research and full-stack software built during my studies.</p>
         </div>
 
-        <article class="featured-project" data-project-card>
+        <article class="bento-card featured-project" data-project-card>
           <div class="specimen-panel">
             <div class="specimen-bar">
-              <span class="specimen-label">Plant pathology classifier</span>
+              <span class="specimen-label">PLANT_PATHOLOGY // CNN</span>
               <button type="button" class="vision-toggle is-active" id="vision-toggle" aria-controls="detection-layer">Hide detection overlay</button>
             </div>
 
@@ -142,14 +198,14 @@
                 <!-- Primary ROI: Early blight -->
                 <rect class="roi-primary-box" x="136" y="96" width="80" height="60" rx="4" stroke-width="1.5" stroke-dasharray="4 3" />
                 <path class="roi-primary-corner" d="M136 108 V96 H148 M204 96 H216 V108 M216 144 V156 H204 M148 156 H136 V144" fill="none" stroke-width="2.5" stroke-linecap="square" />
-                <rect x="136" y="70" width="126" height="21" rx="4" fill="#0A6847" />
-                <text x="144" y="84" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="600">Early blight 0.94</text>
+                <rect x="136" y="68" width="146" height="22" rx="4" fill="#1D4ED8" />
+                <text x="143" y="83" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">EARLY_BLIGHT 0.94</text>
 
                 <!-- Secondary ROI: Leaf lesion -->
                 <rect class="roi-secondary-box" x="228" y="110" width="62" height="52" rx="4" stroke-width="1.5" stroke-dasharray="4 3" />
                 <path class="roi-secondary-corner" d="M228 122 V110 H240 M278 110 H290 V122 M290 150 V162 H278 M240 162 H228 V150" fill="none" stroke-width="2.5" stroke-linecap="square" />
-                <rect x="228" y="167" width="118" height="21" rx="4" fill="#B45309" />
-                <text x="236" y="181" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="600">Leaf lesion 0.89</text>
+                <rect x="228" y="168" width="140" height="22" rx="4" fill="#C8321B" />
+                <text x="235" y="183" fill="#FFFFFF" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">LEAF_LESION 0.89</text>
               </g>
             </svg>
 
@@ -190,7 +246,7 @@
         </article>
 
         <div class="project-index">
-          <article class="project-entry" data-project-card>
+          <article class="bento-card project-entry" data-project-card>
             <div class="project-meta-row">
               <span class="project-kind">Containerized web app</span>
               <span class="project-year">2026</span>
@@ -222,7 +278,7 @@
             </div>
           </article>
 
-          <article class="project-entry" data-project-card>
+          <article class="bento-card project-entry" data-project-card>
             <div class="project-meta-row">
               <span class="project-kind">E-commerce and operations</span>
               <span class="project-year">2026</span>
@@ -259,33 +315,38 @@
 
     <!-- Education -->
     <section id="education" class="section">
-      <div class="container split-section">
-        <div class="section-header">
-          <h2>Education &amp; research</h2>
-          <p class="section-note">Academic foundation and conference participation.</p>
+      <div class="container bento-split">
+        <div class="bento-card split-intro">
+          <div class="section-header">
+            <span class="section-tag">02 // background</span>
+            <h2>Education &amp; research</h2>
+            <p class="section-note">Academic foundation and conference participation.</p>
+          </div>
         </div>
 
-        <ol class="timeline">
-          <li class="timeline-item">
-            <div class="timeline-period">2026</div>
-            <div class="timeline-body">
-              <h3>ICISS 2026 research paper participant</h3>
-              <p class="timeline-desc">
-                Presented a research paper on AI-based potato leaf disease detection, documenting the dataset pipeline, model training, and evaluation findings.
-              </p>
-            </div>
-          </li>
-          <li class="timeline-item">
-            <div class="timeline-period">Present</div>
-            <div class="timeline-body">
-              <h3>B.Sc. Computer Science, BINUS University</h3>
-              <p class="timeline-meta">GPA 3.21 / 4.00 (Semester 4)</p>
-              <p class="timeline-desc">
-                Building core skills in software engineering, algorithms, applied machine learning, and cloud computing. Looking for a software, AI, or cloud internship.
-              </p>
-            </div>
-          </li>
-        </ol>
+        <div class="bento-card timeline-card">
+          <ol class="timeline">
+            <li class="timeline-item">
+              <div class="timeline-period">2026</div>
+              <div class="timeline-body">
+                <h3>ICISS 2026 paper author</h3>
+                <p class="timeline-desc">
+                  Presented a research paper on AI-based potato leaf disease detection, documenting the dataset pipeline, model training, and evaluation findings.
+                </p>
+              </div>
+            </li>
+            <li class="timeline-item">
+              <div class="timeline-period">Present</div>
+              <div class="timeline-body">
+                <h3>B.Sc. Computer Science, BINUS University</h3>
+                <p class="timeline-meta">GPA 3.21 / 4.00 (Semester 4)</p>
+                <p class="timeline-desc">
+                  Building core skills in software engineering, algorithms, applied machine learning, and cloud computing. Looking for a software, AI, or cloud internship.
+                </p>
+              </div>
+            </li>
+          </ol>
+        </div>
       </div>
     </section>
 
@@ -293,24 +354,28 @@
     <section id="stack" class="section">
       <div class="container">
         <div class="section-header">
+          <span class="section-tag">03 // capabilities</span>
           <h2>Technical focus</h2>
           <p class="section-note">Areas I work in and continue to deepen.</p>
         </div>
 
-        <dl class="focus-grid">
-          <div class="focus-item">
-            <dt>AI &amp; Computer Vision</dt>
-            <dd>Image classification, plant disease detection, dataset preprocessing, model training and evaluation.</dd>
-          </div>
-          <div class="focus-item">
-            <dt>Cloud Engineering</dt>
-            <dd>Cloud infrastructure fundamentals, containerization, deployment workflows, networking, and scalable services.</dd>
-          </div>
-          <div class="focus-item">
-            <dt>Software Foundations</dt>
-            <dd>Python programming, data structures and algorithms, clean code, and Git version control.</dd>
-          </div>
-        </dl>
+        <ul class="focus-grid">
+          <li class="bento-card focus-item">
+            <span class="focus-kicker">cv.pipeline</span>
+            <h3>AI &amp; Computer Vision</h3>
+            <p>Image classification, plant disease detection, dataset preprocessing, model training and evaluation.</p>
+          </li>
+          <li class="bento-card focus-item">
+            <span class="focus-kicker">cloud.ops</span>
+            <h3>Cloud Engineering</h3>
+            <p>Cloud infrastructure fundamentals, containerization, deployment workflows, networking, and scalable services.</p>
+          </li>
+          <li class="bento-card focus-item">
+            <span class="focus-kicker">swe.core</span>
+            <h3>Software Foundations</h3>
+            <p>Python programming, data structures and algorithms, clean code, and Git version control.</p>
+          </li>
+        </ul>
       </div>
     </section>
 
@@ -318,6 +383,7 @@
     <section id="contact" class="section contact-section">
       <div class="container">
         <div class="contact-panel">
+          <span class="section-tag contact-tag">04 // let's_build</span>
           <h2>Looking for an internship team to learn and ship with.</h2>
           <p class="contact-copy">
             If your team is hiring Computer Science, AI, or cloud interns, I'd love to share my work and talk about how I can contribute.
@@ -339,7 +405,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <span>Geraldan Ahmad Hafizh</span>
-      <span>BINUS University, Computer Science</span>
+      <span class="footer-meta">BINUS University &middot; Computer Science</span>
     </div>
   </footer>
 
